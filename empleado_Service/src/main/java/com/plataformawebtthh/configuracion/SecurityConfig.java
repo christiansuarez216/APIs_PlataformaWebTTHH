@@ -21,7 +21,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(AbstractHttpConfigurer::disable) // Desactivamos CSRF porque usamos JWT token
+            .csrf(AbstractHttpConfigurer::disable) // Desactivamos CSRF porque usamos JWT tokens
             .authorizeHttpRequests(auth -> auth
                 .anyRequest().authenticated() // CUALQUIER petición a este microservicio requiere token
             )
