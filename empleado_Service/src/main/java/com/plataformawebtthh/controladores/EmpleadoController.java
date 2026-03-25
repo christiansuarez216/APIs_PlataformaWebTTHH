@@ -13,7 +13,7 @@ import lombok.RequiredArgsConstructor;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/empleados")
+@RequestMapping("/api/v1/asistencias/controlasistencia")
 @RequiredArgsConstructor
 public class EmpleadoController {
 
