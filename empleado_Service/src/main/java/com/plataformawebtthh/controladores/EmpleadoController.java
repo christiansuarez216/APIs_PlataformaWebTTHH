@@ -1,46 +1,56 @@
 package com.plataformawebtthh.controladores;
 
-import com.plataformawebtthh.modelos.Empleado;
-import com.plataformawebtthh.servicios.EmpleadoService;
-
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import com.plataformawebtthh.common.dto.ApiResponse;
+import com.plataformawebtthh.dto.Request.EmpleadoRequest;
+import com.plataformawebtthh.dto.Response.EmpleadoDetalleResponse;
+import com.plataformawebtthh.dto.Response.EmpleadoResponse;
+import com.plataformawebtthh.servicios.EmpleadoService;
+
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/asistencias/controlasistencia")
+@RequestMapping("/api/v1/empleados")
 @RequiredArgsConstructor
 public class EmpleadoController {
 
-    private final EmpleadoService service;
+	private final EmpleadoService empleadoService;
 
-    @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMPLEADO_TTHH')")
-    public ResponseEntity<Empleado> create(@Valid @RequestBody Empleado empleado) {
-        // Al usar @Valid, Spring valida el objeto ANTES de ejecutar este código
-        return ResponseEntity.ok(service.guardar(empleado));
+    /**
+     * GET: Lista ligera para el panel izquierdo de Sergio.
+     * URL: /api/v1/empleados/lista/{idSicom}
+     */
+    @GetMapping("/lista/{idSicom}")
+    public ResponseEntity<ApiResponse<List<EmpleadoResponse>>> listarActivos(@PathVariable Integer idSicom) {
+        return ResponseEntity.ok(empleadoService.listarEmpleadosActivos(idSicom));
     }
 
-    @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMPLEADO_TTHH')")
-    public ResponseEntity<List<Empleado>> listar() {
-        return ResponseEntity.ok(service.listar());
+    /**
+     * GET: Detalle completo para el panel derecho al seleccionar un empleado.
+     * URL: /api/v1/empleados/detalle?idGecon=1&idSicom=1
+     */
+    @GetMapping("/detalle")
+    public ResponseEntity<ApiResponse<EmpleadoDetalleResponse>> obtenerDetalle(
+            @RequestParam Integer idGecon, 
+            @RequestParam Integer idSicom) {
+        return ResponseEntity.ok(empleadoService.obtenerDetalleEmpleado(idGecon, idSicom));
     }
 
-    @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMPLEADO_TTHH')")
-    public ResponseEntity<Empleado> getById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.buscarPorId(id));
-    }
-
-    @GetMapping("/identificacion/{identificacion}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMPLEADO_TTHH', 'EMPLEADO')")
-    public ResponseEntity<Empleado> getByIdentificacion(@PathVariable String identificacion) {
-        return ResponseEntity.ok(service.buscarPorIdentificacion(identificacion));
+    /**
+     * POST: Procesa el guardado o actualización (SCD Tipo 2).
+     * URL: /api/v1/empleados/procesar
+     */
+    @PostMapping("/procesar")
+    public ResponseEntity<ApiResponse<Integer>> procesar(@RequestBody EmpleadoRequest request) {
+        // En un sistema real, el username vendría del SecurityContext (JWT)
+        
+        return ResponseEntity.ok(empleadoService.procesarEmpleado(request, request.getUsername()));
     }
 }

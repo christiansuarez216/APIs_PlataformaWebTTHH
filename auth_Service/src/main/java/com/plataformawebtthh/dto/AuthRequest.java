@@ -3,8 +3,12 @@
  */
 package com.plataformawebtthh.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * 
  */
-public record AuthRequest(String username, String password, Long empleadoId, String role) {
-}
+public record AuthRequest(
+	    @NotBlank String username, 
+	    @NotBlank String password
+	) {}

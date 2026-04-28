@@ -1,76 +1,87 @@
-/**
- * 
- */
 package com.plataformawebtthh.servicios;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.plataformawebtthh.common.excepciones.BusinessException;
+import com.plataformawebtthh.common.excepciones.ResourceNotFoundException;
+import com.plataformawebtthh.common.modelos.jpa.SiUsuario;
+import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.dto.ChangePasswordRequest;
+import com.plataformawebtthh.dto.ForgotPasswordRequest;
+import com.plataformawebtthh.repositorios.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.plataformawebtthh.dto.ChangePasswordRequest;
-import com.plataformawebtthh.dto.ForgotPasswordRequest;
-import com.plataformawebtthh.modelos.User;
-import com.plataformawebtthh.repositorios.UserRepository;
-
-/**
- * 
- */
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class UserService {
-	@Autowired
-    private UserRepository usuarioRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    private final UserRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RepositoriosEntidades repositoriosEntidades;
 
     @Transactional
-    public void actualizarPassword(String username, ChangePasswordRequest request) {
-        User usuario = usuarioRepository.findByUsername(username)
-            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+    public void actualizarPassword(String username, ChangePasswordRequest request, Long cpersonacompania) {
+        log.info("[USER-SERVICE] - Iniciando cambio de clave para usuario: {} en compañía: {}", username, cpersonacompania);
+        
+        // 1. Obtener el registro vigente del usuario filtrando por la compañía del Header
+        // Usamos el cpersonacompania que viene de la cabecera
+        SiUsuario actual = usuarioRepository.findActiveByUsernameCia(username, cpersonacompania)
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario", "Username", username));
 
-        // 1. Validar que la contraseña actual sea correcta
-        if (!passwordEncoder.matches(request.getPasswordActual(), usuario.getPassword())) {
-            throw new RuntimeException("La contraseña actual es incorrecta");
+        // 2. Validaciones de seguridad
+        if (!passwordEncoder.matches(request.getPasswordActual(), actual.getPasswordSiusu())) {
+            throw new BusinessException("La contraseña actual es incorrecta.");
         }
         
-        // 2. Validar que la nueva no sea igual a la anterior (Seguridad extra)
-        if (request.getPasswordActual().equals(request.getNuevoPassword())) {
-            throw new RuntimeException("La nueva contraseña no puede ser igual a la anterior");
+        if (passwordEncoder.matches(request.getNuevoPassword(), actual.getPasswordSiusu())) {
+            throw new BusinessException("La nueva clave no puede ser igual a la anterior.");
         }
 
-        // 3. Encriptar y guardar la nueva contraseña
-        usuario.setPassword(passwordEncoder.encode(request.getNuevoPassword()));
+        // 3. Preparar nueva versión del registro (SCD Type 2)
+        SiUsuario nuevoVigente = new SiUsuario();
+        // Copiamos todas las propiedades (incluyendo IDs y claves naturales)
+        BeanUtils.copyProperties(actual, nuevoVigente);
         
-        // 4. ¡IMPORTANTE! Cambiamos el estado a false
-        usuario.setRequiereCambioPassword(false);
+        // Seteamos la nueva información de seguridad
+        nuevoVigente.setPasswordSiusu(passwordEncoder.encode(request.getNuevoPassword()));
+        nuevoVigente.setRequiereCambioSiusu(false);
+        nuevoVigente.setUsuModificacion(username);
 
-        usuarioRepository.save(usuario);
+        // 4. PASO A: Caducar el registro anterior
+        // Esto debería poner fecha_hasta = hoy para el registro 'actual'
+        repositoriosEntidades.caducarRegistro(usuarioRepository, actual, username);
+
+        // 5. PASO B: Insertar el nuevo registro vigente
+        // Esto inserta el 'nuevoVigente' con fecha_hasta = 2999-12-31
+        repositoriosEntidades.registrarVersionVigente(usuarioRepository, nuevoVigente);
+        
+        log.info("[USER-SERVICE] - Contraseña actualizada con éxito para: {}", username);
     }
-    
+
     @Transactional
     public String recuperarAcceso(ForgotPasswordRequest request) {
-        // 1. Buscamos al usuario por su username
-        User usuario = usuarioRepository.findByUsername(request.getUsername())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
-
-        // 2. Verificamos que la identificacion coincida con el Empleado vinculado
-        // Accedemos a la relacion @OneToOne que tienes definida
-        String idEnBase = usuario.getEmpleado().getIdentificacion();
-
-        if (!idEnBase.equals(request.getIdentificacion())) {
-            throw new RuntimeException("La identificación no coincide con nuestros registros");
-        }
-
-        // 3. Resetear contraseña: Usamos su identificacion como clave temporal
-        // Esto es seguro porque obligaremos al cambio inmediato
-        usuario.setPassword(passwordEncoder.encode(request.getIdentificacion()));
+        log.info("[USER-SERVICE] - Recuperación de acceso: {}", request.getUsername());
         
-        // 4. IMPORTANTE: Activamos el flag de cambio obligatorio
-        usuario.setRequiereCambioPassword(true);
+        SiUsuario actual = usuarioRepository.findActiveByUsername(request.getUsername())
+                .orElseThrow(() -> new ResourceNotFoundException("Usuario", "Username", request.getUsername()));
 
-        usuarioRepository.save(usuario);
+        SiUsuario nuevoVigente = new SiUsuario();
+        BeanUtils.copyProperties(actual, nuevoVigente);
+        
+        nuevoVigente.setPasswordSiusu(passwordEncoder.encode(request.getIdentificacion()));
+        nuevoVigente.setRequiereCambioSiusu(true);
+        nuevoVigente.setUsuCreacion("SYS-RECOVERY");
 
-        return "Validación exitosa. Su contraseña ha sido reseteada a su número de identificación. Por seguridad, cámbiela al ingresar.";
+        // PASO A: Caducar
+        repositoriosEntidades.caducarRegistro(usuarioRepository, actual, "SYS-RECOVERY");
+
+        // PASO B: Nuevo Vigente
+        repositoriosEntidades.registrarVersionVigente(usuarioRepository, nuevoVigente);
+
+        return "Contraseña reseteada exitosamente.";
     }
 }

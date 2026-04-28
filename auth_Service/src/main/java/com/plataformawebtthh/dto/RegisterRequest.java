@@ -1,7 +1,5 @@
 package com.plataformawebtthh.dto;
 
-import com.plataformawebtthh.model.Role;
-
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -21,15 +19,22 @@ public class RegisterRequest {
 
     @NotBlank(message = "El nombre de usuario es obligatorio")
     @Size(min = 4, max = 20, message = "El username debe tener entre 4 y 20 caracteres")
-    private String username;
+    private String usuario;
 
     @NotBlank(message = "La contraseña es obligatoria")
     @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres para ser segura")
-    private String password;
+    private String clave;
 
-    @NotNull(message = "El ID del empleado es necesario para la vinculación")
-    private Long empleadoId;
+    @NotNull(message = "El ID del empleado es necesario")
+    private Integer empleadoId; // Cambiado de Long a Integer
 
-    @NotNull(message = "Debes asignar un rol (ADMIN, USER, TTHH, etc.)")
-    private Role role; 
+    @NotNull(message = "Debes asignar un rol")
+    private String role;
+    
+    @NotBlank(message = "El nombre de usuario es obligatorio")
+    @Size(min = 4, max = 20, message = "El username debe tener entre 4 y 20 caracteres")
+    private String usuarioAplicativo;
+    
+    @NotBlank(message = "El email es obligatorio")
+    private String email;
 }

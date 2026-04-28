@@ -43,15 +43,15 @@ public class GatewayServiceApplication {
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration corsConfig = new CorsConfiguration();
         
-        corsConfig.setAllowedOrigins(Arrays.asList("https://plataformawebtthh.dev.localhost:7239")); 
-        
+        //corsConfig.setAllowedOrigins(Arrays.asList("https://plataformawebtthh.dev.localhost:7239")); 
+        corsConfig.setAllowedOrigins(Arrays.asList("https://localhost:5001")); 
         corsConfig.setMaxAge(3600L);
         
         // 2. Permitir todos los metodos necesarios
         corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         
         // 3. Permitir las cabeceras que Blazor envia
-        corsConfig.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept"));
+        corsConfig.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "X-Company-Id"));
         
         // 4. Permitir credenciales (Tokens/Cookies)
         corsConfig.setAllowCredentials(true);

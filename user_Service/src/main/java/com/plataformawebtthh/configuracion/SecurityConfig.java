@@ -3,16 +3,15 @@
  */
 package com.plataformawebtthh.configuracion;
 
-import com.plataformawebtthh.seguridad.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.plataformawebtthh.common.seguridad.JwtAuthenticationFilter;
+import com.plataformawebtthh.common.seguridad.SecurityTemplate;
 
 @Configuration
 @EnableWebSecurity
@@ -23,16 +22,13 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .csrf(AbstractHttpConfigurer::disable) // Desactivamos CSRF porque usamos JWT token
-            .authorizeHttpRequests(auth -> auth
-            		.requestMatchers("/api/v1/usuarios/forgotPassword").permitAll()
-                .anyRequest().authenticated() // CUALQUIER peticion a este microservicio requiere token
-            )
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS) // No guardamos sesion en el servidor
-            )
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class); // Ponemos nuestro (JWT) antes del login por defecto 
+        // Usamos los valores por defecto del Core (Stateless, No CSRF)
+        SecurityTemplate.applyTthhDefaults(http, jwtAuthFilter);
+
+        http.authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/v1/usuarios/forgotPassword").permitAll()
+            .anyRequest().authenticated()
+        );
 
         return http.build();
     }

@@ -6,4 +6,6 @@ package com.plataformawebtthh.dto;
 /**
  * 
  */
-public record AuthResponse(String token, String username, String role, boolean requiereCambioPassword) {}
+public record AuthResponse(Long cpersonacompania, String token, String username, String role,
+		boolean requiereCambioPassword) {
+}

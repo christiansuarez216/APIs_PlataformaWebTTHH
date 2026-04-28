@@ -1,19 +1,14 @@
-/**
- * 
- */
 package com.plataformawebtthh.config;
 
-import com.plataformawebtthh.security.JwtAuthenticationFilter;
+import com.plataformawebtthh.common.seguridad.JwtAuthenticationFilter;
+import com.plataformawebtthh.common.seguridad.SecurityTemplate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
-import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -24,17 +19,17 @@ public class SecurityConfig {
     private final AuthenticationProvider authenticationProvider;
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthenticationProvider authenticationProvider) throws Exception {
-        http
-            .csrf(AbstractHttpConfigurer::disable)
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/v1/auth/**").permitAll()
-                .requestMatchers("/api/v1/auth/register").hasAuthority("ROLE_ADMIN")
-                .anyRequest().authenticated()
-            )
-            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authenticationProvider(authenticationProvider) 
-            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        // Aplicamos la base del Core (Stateless, No CSRF, JWT Filter)
+        SecurityTemplate.applyTthhDefaults(http, jwtAuthFilter);
+
+        http.authorizeHttpRequests(auth -> auth
+            // Rutas públicas de autenticación
+        	.requestMatchers("/api/v1/auth/**").permitAll()
+            .requestMatchers("/api/v1/auth/register").hasAnyRole("ADMIN", "JEFE_TTHH", "EMPLEADO_TTHH")
+            .anyRequest().authenticated()
+        )
+        .authenticationProvider(authenticationProvider); 
 
         return http.build();
     }
