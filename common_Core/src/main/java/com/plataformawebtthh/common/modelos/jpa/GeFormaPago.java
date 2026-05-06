@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
@@ -22,7 +23,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class GeFormaPago implements Serializable, Versionable<GeFormaPagoPK> {
+public class GeFormaPago extends BaseCatalogoAuditoria implements Serializable, Versionable<GeFormaPagoPK> {
     
     private static final long serialVersionUID = 1L;
 

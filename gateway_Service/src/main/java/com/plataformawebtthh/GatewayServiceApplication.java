@@ -36,6 +36,9 @@ public class GatewayServiceApplication {
                 .route("empleado-service-route", r -> r.path("/api/v1/empleados/**")
                         .uri("lb://EMPLEADO-SERVICE"))
                 
+                .route("consultas-service-route", r -> r.path("/api/v1/consultas/**")
+                        .uri("lb://CONSULTAS-SERVICE"))
+                
                 .build();
     }
     

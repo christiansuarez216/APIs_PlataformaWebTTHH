@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
@@ -21,7 +22,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class RhCausaSalida implements Serializable, Versionable<RhCausaSalidaPK> {
+public class RhCausaSalida extends BaseCatalogoAuditoria implements Serializable, Versionable<RhCausaSalidaPK> {
     
     private static final long serialVersionUID = 1L;
 

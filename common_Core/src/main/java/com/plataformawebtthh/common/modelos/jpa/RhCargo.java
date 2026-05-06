@@ -8,6 +8,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
@@ -25,7 +26,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class RhCargo implements Serializable, Versionable<RhCargoPK> {
+public class RhCargo extends BaseCatalogoAuditoria implements Serializable, Versionable<RhCargoPK> {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -57,7 +58,7 @@ public class RhCargo implements Serializable, Versionable<RhCargoPK> {
     private Boolean activoRhcar;
 
     // --- AUDITORÍA Y CONTROL DE VERSIONES ---
-    @Column(name="usu_creacion", nullable = false, updatable = false)
+    /*@Column(name="usu_creacion", nullable = false, updatable = false)
     private String usuCreacion;
 
     @Column(name="fecha_creacion", nullable = false, updatable = false)
@@ -70,7 +71,7 @@ public class RhCargo implements Serializable, Versionable<RhCargoPK> {
     private Timestamp fechaModificacion;
 
     @Column(name="fecha_desde", nullable = false)
-    private Timestamp fechaDesde;
+    private Timestamp fechaDesde;*/
 
 	// =========================================================================
 	// RELACIONES (MAPEADAS CON LAZY LOADING)

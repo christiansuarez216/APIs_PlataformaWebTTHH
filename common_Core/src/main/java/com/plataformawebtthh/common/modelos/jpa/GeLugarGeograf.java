@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.ArrayList;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
@@ -19,7 +20,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class GeLugarGeograf implements Serializable, Versionable<GeLugarGeografPK> {
+public class GeLugarGeograf extends BaseCatalogoAuditoria implements Serializable, Versionable<GeLugarGeografPK> {
     
     private static final long serialVersionUID = 1L;
 

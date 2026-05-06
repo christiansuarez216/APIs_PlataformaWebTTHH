@@ -6,6 +6,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
@@ -24,7 +25,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class AsEstadoAsisten implements Serializable, Versionable<AsEstadoAsistenPK> {
+public class AsEstadoAsisten extends BaseCatalogoAuditoria implements Serializable, Versionable<AsEstadoAsistenPK> {
 	private static final long serialVersionUID = 1L;
 
 	@EmbeddedId
