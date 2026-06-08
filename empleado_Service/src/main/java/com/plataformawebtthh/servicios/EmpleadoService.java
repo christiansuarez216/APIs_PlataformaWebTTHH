@@ -57,6 +57,7 @@ public class EmpleadoService implements EmpleadoServiceImpl {
 	    response.setIdGecon(empleado.getId().getIdGecon());
 	    response.setIdSicom(empleado.getId().getIdSicom());
 	    response.setIdSisuc(empleado.getIdSisuc());
+	    response.setIdAscph(empleado.getIdAscph());
 
 	    // 4. Mapeo de LABELS (Sección Izquierda - Identidad)
 	    if (empleado.getRhCondicion() != null) {
@@ -71,6 +72,10 @@ public class EmpleadoService implements EmpleadoServiceImpl {
 	    // 5. Mapeo de LABELS (Sección Central - Datos Personales)
 	    if (empleado.getGeEstadoCivil() != null) {
 	        response.setEstadoCivilLabel(empleado.getGeEstadoCivil().getNombreGeeci());
+	    }
+	    
+	    if (empleado.getAsCabPerfHora() != null) {
+	    	response.setAsistenciaPerfilHora(empleado.getAsCabPerfHora().getNombreAscph());
 	    }
 	    if (empleado.getGeLugarGeogra() != null) {
 	        response.setLugarGeograficoLabel(empleado.getGeLugarGeogra().getNombreGelge());

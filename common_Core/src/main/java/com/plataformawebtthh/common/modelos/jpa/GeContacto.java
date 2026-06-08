@@ -251,6 +251,14 @@ public class GeContacto implements Serializable, Versionable<GeContactoPK> {
         @JoinColumn(name="fecha_hasta", referencedColumnName="fecha_hasta", insertable=false, updatable=false)
     })
     private NoTipoRol noTipoRol;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumns({
+        @JoinColumn(name="id_ascph", referencedColumnName="id_ascph", insertable=false, updatable=false),
+        @JoinColumn(name="id_sicom", referencedColumnName="id_sicom", insertable=false, updatable=false),
+        @JoinColumn(name="fecha_hasta", referencedColumnName="fecha_hasta", insertable=false, updatable=false)
+    })
+    private AsCabPerfHora asCabPerfHora;
 
     
 

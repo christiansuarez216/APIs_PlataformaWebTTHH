@@ -23,21 +23,20 @@ public class GatewayServiceApplication {
     @Bean
     public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
         return builder.routes()
-                // 1. Ruta para el microservicio de Autenticacion (Login/Registro)
-                // Cuando el front llame a /api/v1/auth/**, irá al microservicio de JWT
                 .route("auth-service-route", r -> r.path("/api/v1/auth/**")
                         .uri("lb://AUTH-SERVICE"))
                 
                 .route("user-service-route", r -> r.path("/api/v1/usuarios/**")
                         .uri("lb://USER-SERVICE"))
-
-                // 2. Ruta para el microservicio de Empleados
-                // Cuando el front llame a /empleados/**, irá al microservicio de Empleados
+                
                 .route("empleado-service-route", r -> r.path("/api/v1/empleados/**")
                         .uri("lb://EMPLEADO-SERVICE"))
                 
                 .route("consultas-service-route", r -> r.path("/api/v1/consultas/**")
                         .uri("lb://CONSULTAS-SERVICE"))
+                
+                .route("asistencia-service-route", r -> r.path("/api/v1/asistencias/**")
+                        .uri("lb://ASISTENCIA-SERVICE"))
                 
                 .build();
     }

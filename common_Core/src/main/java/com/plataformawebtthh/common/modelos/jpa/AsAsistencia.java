@@ -4,12 +4,13 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 import jakarta.persistence.*;
-import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.plataformawebtthh.common.interfaces.Versionable;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
@@ -40,7 +41,8 @@ public class AsAsistencia implements Serializable, Versionable<AsAsistenciaPK> {
     
     @Temporal(TemporalType.DATE)
     @Column(name="fecha_asasi", nullable = false)
-    private Date fechaAsasi;
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
+    private LocalDate fechaAsasi;
 
     @Column(name="hora_asasi", nullable = false)
     private LocalTime horaAsasi; // LocalTime mapea perfectamente con TIME de Postgres

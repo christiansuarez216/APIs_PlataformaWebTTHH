@@ -58,6 +58,8 @@ public class EmpleadoDetalleResponse {
     private String correo;
     private Integer idRheem;
     private String estadoEmpleadoLabel; // "Activo", "Pasante"
+    private Integer idAscph;
+    private String asistenciaPerfilHora;
     
     // --- AUDITORÍA (Lo que se ve al pie de tu imagen) ---
     private String usuarioCreacion;

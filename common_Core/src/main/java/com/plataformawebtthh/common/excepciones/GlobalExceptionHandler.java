@@ -60,7 +60,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
         TTHHLogger.error(GlobalExceptionHandler.class, "Error de integridad SQL", ex);
-        return buildResponse("Error de consistencia en base de datos. Verifique duplicados o referencias.", HttpStatus.UNPROCESSABLE_ENTITY);
+        return buildResponse("Error de consistencia en base de datos. Verifique duplicados o referencias.", HttpStatus.CONFLICT);
     }
 
     // 7. Seguridad: Acceso Denegado (403)
