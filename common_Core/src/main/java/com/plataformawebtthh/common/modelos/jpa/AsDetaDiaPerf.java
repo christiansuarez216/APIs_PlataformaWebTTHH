@@ -5,8 +5,9 @@ import jakarta.persistence.*;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -30,6 +31,12 @@ public class AsDetaDiaPerf implements Serializable, Versionable<AsDetaDiaPerfPK>
 
     @Column(name="id_sisuc")
     private Integer idSisuc;
+    
+    @Column(name = "id_ascph", nullable = false)
+    private Integer idAscph;
+    
+    @Column(name = "id_gedse", nullable = false)
+    private Integer idGedse;
 
     // --- LÓGICA DE NEGOCIO ---
     @Column(name="es_dia_laboral_asddp")
@@ -64,6 +71,7 @@ public class AsDetaDiaPerf implements Serializable, Versionable<AsDetaDiaPerfPK>
         @JoinColumn(name="id_sicom", referencedColumnName="id_sicom", insertable=false, updatable=false),
         @JoinColumn(name="fecha_hasta", referencedColumnName="fecha_hasta", insertable=false, updatable=false)
     })
+    @JsonIgnore
     private AsCabPerfHora asCabPerfHora;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -105,7 +113,7 @@ public class AsDetaDiaPerf implements Serializable, Versionable<AsDetaDiaPerfPK>
         if (this.aplicaRecargoNoctAsddp == null) this.aplicaRecargoNoctAsddp = true;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

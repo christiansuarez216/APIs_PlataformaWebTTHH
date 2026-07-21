@@ -7,6 +7,8 @@ import java.sql.Timestamp;
 import java.util.List;
 
 import com.plataformawebtthh.common.dto.BaseCatalogo;
+import com.plataformawebtthh.common.modelos.jpa.AsCabPerfHora;
+import com.plataformawebtthh.common.modelos.jpa.AsCabPerfHoraPK;
 import com.plataformawebtthh.common.modelos.jpa.AsEstadoAsisten;
 import com.plataformawebtthh.common.modelos.jpa.AsEstadoAsistenPK;
 import com.plataformawebtthh.common.modelos.jpa.AsTipoAsistenc;
@@ -27,6 +29,8 @@ import com.plataformawebtthh.common.modelos.jpa.NoEstadoRubro;
 import com.plataformawebtthh.common.modelos.jpa.NoEstadoRubroPK;
 import com.plataformawebtthh.common.modelos.jpa.NoFormaCalculo;
 import com.plataformawebtthh.common.modelos.jpa.NoFormaCalculoPK;
+import com.plataformawebtthh.common.modelos.jpa.NoRubro;
+import com.plataformawebtthh.common.modelos.jpa.NoRubroPK;
 import com.plataformawebtthh.common.modelos.jpa.NoTipoRol;
 import com.plataformawebtthh.common.modelos.jpa.NoTipoRolPK;
 import com.plataformawebtthh.common.modelos.jpa.NoTipoRubro;
@@ -62,15 +66,16 @@ import org.springframework.stereotype.Repository;
 
 /**
  * Interfaz base para todos los repositorios de catálogos.
- * @param <T> El tipo de entidad (ej. RhCargo, GeGenero)
+ * 
+ * @param <T>  El tipo de entidad (ej. RhCargo, GeGenero)
  * @param <ID> El tipo de la clave primaria (ej. RhCargoPK, Integer)
  */
 @NoRepositoryBean
-public interface CatalogoServiceImpl<T extends BaseCatalogo, ID> extends JpaRepository<T, ID>{
+public interface CatalogoServiceImpl<T extends BaseCatalogo, ID> extends JpaRepository<T, ID> {
 
 	// Ahora solo espera 2 parámetros: idSicom y la fecha
 	List<T> findByIdSicomAndFechaHastaGreaterThan(Integer idSicom, Timestamp fecha);
-    
+
 }
 
 //=============================================================================
@@ -78,86 +83,118 @@ public interface CatalogoServiceImpl<T extends BaseCatalogo, ID> extends JpaRepo
 //=============================================================================
 
 @Repository("rhCargoRepositorio")
-interface RhCargoRepositorio extends CatalogoServiceImpl<RhCargo, RhCargoPK> {}
+interface RhCargoRepositorio extends CatalogoServiceImpl<RhCargo, RhCargoPK> {
+}
 
 @Repository("rhTipoContratoRepositorio")
-interface RhTipoContratoRepositorio extends CatalogoServiceImpl<RhTipoContrato, RhTipoContratoPK> {}
+interface RhTipoContratoRepositorio extends CatalogoServiceImpl<RhTipoContrato, RhTipoContratoPK> {
+}
 
 @Repository("rhTipoEmpleadoRepositorio")
-interface RhTipoEmpleadoRepositorio extends CatalogoServiceImpl<RhTipoEmpleado, RhTipoEmpleadoPK> {}
+interface RhTipoEmpleadoRepositorio extends CatalogoServiceImpl<RhTipoEmpleado, RhTipoEmpleadoPK> {
+}
 
 @Repository("rhEstadoEmpleaRepositorio")
-interface RhEstadoEmpleaRepositorio extends CatalogoServiceImpl<RhEstadoEmplea, RhEstadoEmpleaPK> {}
+interface RhEstadoEmpleaRepositorio extends CatalogoServiceImpl<RhEstadoEmplea, RhEstadoEmpleaPK> {
+}
 
 @Repository("rhTituloRepositorio")
-interface RhTituloRepositorio extends CatalogoServiceImpl<RhTitulo, RhTituloPK> {}
+interface RhTituloRepositorio extends CatalogoServiceImpl<RhTitulo, RhTituloPK> {
+}
 
 @Repository("rhCausaSalidaRepositorio")
-interface RhCausaSalidaRepositorio extends CatalogoServiceImpl<RhCausaSalida, RhCausaSalidaPK> {}
+interface RhCausaSalidaRepositorio extends CatalogoServiceImpl<RhCausaSalida, RhCausaSalidaPK> {
+}
 
 @Repository("rhCondicionRepositorio")
-interface RhCondicionRepositorio extends CatalogoServiceImpl<RhCondicion, RhCondicionPK> {}
+interface RhCondicionRepositorio extends CatalogoServiceImpl<RhCondicion, RhCondicionPK> {
+}
 
 @Repository("rhEstrucOrganiRepositorio")
-interface RhEstrucOrganiRepositorio extends CatalogoServiceImpl<RhEstrucOrgani, RhEstrucOrganiPK> {}
+interface RhEstrucOrganiRepositorio extends CatalogoServiceImpl<RhEstrucOrgani, RhEstrucOrganiPK> {
+}
 
 @Repository("rhMotivoAusentRepositorio")
-interface RhMotivoAusentRepositorio extends CatalogoServiceImpl<RhMotivoAusent, RhMotivoAusentPK> {}
+interface RhMotivoAusentRepositorio extends CatalogoServiceImpl<RhMotivoAusent, RhMotivoAusentPK> {
+}
 
 @Repository("rhSeguroRepositorio")
-interface RhSeguroRepositorio extends CatalogoServiceImpl<RhSeguro, RhSeguroPK> {}
+interface RhSeguroRepositorio extends CatalogoServiceImpl<RhSeguro, RhSeguroPK> {
+}
 
 @Repository("rhCaractEmpleaRepositorio")
-interface RhCaractEmpleaRepositorio extends CatalogoServiceImpl<RhCaractEmplea, RhCaractEmpleaPK> {}
+interface RhCaractEmpleaRepositorio extends CatalogoServiceImpl<RhCaractEmplea, RhCaractEmpleaPK> {
+}
 
 //=============================================================================
 //2. MÓDULO DE NÓMINA (NO)
 //=============================================================================
 
 @Repository("noTipoRolRepositorio")
-interface NoTipoRolRepositorio extends CatalogoServiceImpl<NoTipoRol, NoTipoRolPK> {}
+interface NoTipoRolRepositorio extends CatalogoServiceImpl<NoTipoRol, NoTipoRolPK> {
+}
 
 @Repository("noTipoRubroRepositorio")
-interface NoTipoRubroRepositorio extends CatalogoServiceImpl<NoTipoRubro, NoTipoRubroPK> {}
+interface NoTipoRubroRepositorio extends CatalogoServiceImpl<NoTipoRubro, NoTipoRubroPK> {
+}
 
 @Repository("noEstadoRubroRepositorio")
-interface NoEstadoRubroRepositorio extends CatalogoServiceImpl<NoEstadoRubro, NoEstadoRubroPK> {}
+interface NoEstadoRubroRepositorio extends CatalogoServiceImpl<NoEstadoRubro, NoEstadoRubroPK> {
+}
 
 @Repository("noFormaCalculoRepositorio")
-interface NoFormaCalculoRepositorio extends CatalogoServiceImpl<NoFormaCalculo, NoFormaCalculoPK> {}
+interface NoFormaCalculoRepositorio extends CatalogoServiceImpl<NoFormaCalculo, NoFormaCalculoPK> {
+}
+
+@Repository("noRubroRepositorio")
+interface NoRubroRepositorio extends CatalogoServiceImpl<NoRubro, NoRubroPK> {
+}
 
 //=============================================================================
 //3. MÓDULO DE GESTIÓN GENERAL (GE)
 //=============================================================================
 
 @Repository("geGeneroRepositorio")
-interface GeGeneroRepositorio extends CatalogoServiceImpl<GeGenero, GeGeneroPK> {}
+interface GeGeneroRepositorio extends CatalogoServiceImpl<GeGenero, GeGeneroPK> {
+}
 
 @Repository("geEstadoCivilRepositorio")
-interface GeEstadoCivilRepositorio extends CatalogoServiceImpl<GeEstadoCivil, GeEstadoCivilPK> {}
+interface GeEstadoCivilRepositorio extends CatalogoServiceImpl<GeEstadoCivil, GeEstadoCivilPK> {
+}
 
 @Repository("geDiaSemanaRepositorio")
-interface GeDiaSemanaRepositorio extends CatalogoServiceImpl<GeDiaSemana, GeDiaSemanaPK> {}
+interface GeDiaSemanaRepositorio extends CatalogoServiceImpl<GeDiaSemana, GeDiaSemanaPK> {
+}
 
 @Repository("geFormaPagoRepositorio")
-interface GeFormaPagoRepositorio extends CatalogoServiceImpl<GeFormaPago, GeFormaPagoPK> {}
+interface GeFormaPagoRepositorio extends CatalogoServiceImpl<GeFormaPago, GeFormaPagoPK> {
+}
 
 @Repository("geLugarGeografRepositorio")
-interface GeLugarGeografRepositorio extends CatalogoServiceImpl<GeLugarGeograf, GeLugarGeografPK> {}
+interface GeLugarGeografRepositorio extends CatalogoServiceImpl<GeLugarGeograf, GeLugarGeografPK> {
+}
 
 //=============================================================================
 //4. MÓDULO DE ASISTENCIA (AS)
 //=============================================================================
 
 @Repository("asTipoAsistencRepositorio")
-interface AsTipoAsistencRepositorio extends CatalogoServiceImpl<AsTipoAsistenc, AsTipoAsistencPK> {}
+interface AsTipoAsistencRepositorio extends CatalogoServiceImpl<AsTipoAsistenc, AsTipoAsistencPK> {
+}
 
 @Repository("asEstadoAsistenRepositorio")
-interface AsEstadoAsistenRepositorio extends CatalogoServiceImpl<AsEstadoAsisten, AsEstadoAsistenPK> {}
+interface AsEstadoAsistenRepositorio extends CatalogoServiceImpl<AsEstadoAsisten, AsEstadoAsistenPK> {
+}
 
 @Repository("asTipoHoraRepositorio")
-interface AsTipoHoraRepositorio extends CatalogoServiceImpl<AsTipoHora, AsTipoHoraPK> {}
+interface AsTipoHoraRepositorio extends CatalogoServiceImpl<AsTipoHora, AsTipoHoraPK> {
+}
+
+@Repository("asCabPerfHoraRepositorio")
+interface AsCabPerfHoraRepositorio extends CatalogoServiceImpl<AsCabPerfHora, AsCabPerfHoraPK> {
+}
 
 //Agregado adicional: Sucursal
 @Repository("siSucursalRepositorio")
-interface SiSucursalRepositorio extends CatalogoServiceImpl<SiSucursal, SiSucursalPK> {}
+interface SiSucursalRepositorio extends CatalogoServiceImpl<SiSucursal, SiSucursalPK> {
+}

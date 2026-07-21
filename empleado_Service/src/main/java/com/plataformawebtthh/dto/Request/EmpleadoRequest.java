@@ -69,6 +69,10 @@ public class EmpleadoRequest {
     private String tipoEmpleadoLabel;
     private Integer idRhtco;
     private String tipoContratoLabel;
+    private Integer idNotro;
+    private Integer idAscph;
+    private BigDecimal porcentajeDiscapacidad;
+    private Date fechaSalida;
     
     // --- AUDITORÍA (Lo que se ve al pie de tu imagen) ---
     private String usuarioCreacion;

@@ -1,0 +1,6 @@
+# Eclipse
+.metadata/
+.settings/
+
+# Maven
+target/

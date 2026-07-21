@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -159,7 +159,7 @@ public class SiDetallOpcion implements Serializable, Versionable<SiDetallOpcionP
         if (this.puedeReportSidop == null) this.puedeReportSidop = false;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

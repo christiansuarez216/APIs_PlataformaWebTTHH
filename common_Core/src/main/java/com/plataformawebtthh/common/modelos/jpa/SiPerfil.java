@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -160,7 +160,7 @@ public class SiPerfil implements Serializable, Versionable<SiPerfilPK> {
         if (this.esAdminSiper == null) this.esAdminSiper = false;
         if (this.activoSiper == null) this.activoSiper = true;
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

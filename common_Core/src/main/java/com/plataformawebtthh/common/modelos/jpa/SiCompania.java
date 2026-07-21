@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import jakarta.persistence.*;
@@ -228,7 +228,7 @@ public class SiCompania implements Serializable, Versionable<SiCompaniaPK> {
         this.fechaDesde = Timestamp.valueOf(LocalDateTime.now());
         if (this.id != null && this.id.getFechaHasta() == null) {
             // Seteo de la fecha infinita por defecto para SCD Tipo 2
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 	@Override

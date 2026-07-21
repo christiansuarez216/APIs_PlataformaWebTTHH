@@ -8,7 +8,9 @@ import java.util.List;
 
 import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
+import com.plataformawebtthh.common.modelos.emunerados.FormaCalculoEnum;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -57,6 +59,10 @@ public class NoFormaCalculo extends BaseCatalogoAuditoria implements Serializabl
 
     @Column(name="fecha_desde", nullable = false)
     private Timestamp fechaDesde;
+    
+    @Column(name = "codigo_nofca", length = 30)
+    private String codigoNofca;
+
 
     // =========================================================================
     // RELACIONES (MAPEADAS CON LAZY LOADING)
@@ -114,7 +120,24 @@ public class NoFormaCalculo extends BaseCatalogoAuditoria implements Serializabl
         if (this.fechaDesde == null) this.fechaDesde = ahora;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
+	
+	@Transient
+	public FormaCalculoEnum getTipo() {
+
+	    if (codigoNofca == null || codigoNofca.isBlank()) {
+	        return FormaCalculoEnum.MANUAL;
+	    }
+
+	    try {
+	        return FormaCalculoEnum.valueOf(
+	                codigoNofca.toUpperCase());
+	    }
+	    catch (Exception ex) {
+
+	        return FormaCalculoEnum.MANUAL;
+	    }
+	}
 }

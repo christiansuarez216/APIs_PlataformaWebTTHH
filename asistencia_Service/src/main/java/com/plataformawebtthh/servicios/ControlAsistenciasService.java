@@ -16,6 +16,7 @@ import com.plataformawebtthh.common.dto.ApiResponse;
 import com.plataformawebtthh.common.modelos.jpa.AsAsistencia;
 import com.plataformawebtthh.common.modelos.jpa.AsAsistenciaPK;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 import com.plataformawebtthh.repositorios.ControlAsistenciasRepositorio;
 import com.plataformawebtthh.servicios.impl.ControlAsistenciaServiceImpl;
 
@@ -32,10 +33,8 @@ public class ControlAsistenciasService implements ControlAsistenciaServiceImpl {
 	@Autowired
     private RepositoriosEntidades repositoriosEntidades;
 	
-	private final Timestamp FECHA_ETERNA = Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA);
-	
 	public List<AsAsistencia> listaAsistencia (Integer idSicom, LocalDate inicio, LocalDate fin){
-		return asistenciaRepo.findMarcacionesVigentesDashboard(idSicom, inicio, fin, FECHA_ETERNA);
+		return asistenciaRepo.findMarcacionesVigentesDashboard(idSicom, inicio, fin, CoreUtils.FECHA_MAXIMA);
 	}
 	
 	/**
@@ -56,7 +55,7 @@ public class ControlAsistenciasService implements ControlAsistenciaServiceImpl {
         // 1. Intentar localizar una versión activa existente (solo si el ID de negocio es válido)
         Optional<AsAsistencia> registroVigenteOpt = Optional.empty();
         if (idAsasi > 0) {
-            registroVigenteOpt = asistenciaRepo.findActivaEspecifica(idAsasi, idSicom, FECHA_ETERNA);
+            registroVigenteOpt = asistenciaRepo.findActivaEspecifica(idAsasi, idSicom, CoreUtils.FECHA_MAXIMA);
         }
 
         // 2. Orquestación lógica basada en la existencia del registro activo
@@ -73,7 +72,7 @@ public class ControlAsistenciasService implements ControlAsistenciaServiceImpl {
             AsAsistenciaPK pk = new AsAsistenciaPK();
             pk.setIdAsasi(idAsasi.longValue()); 
             pk.setIdSicom(idSicom);
-            pk.setFechaHasta(FECHA_ETERNA);
+            pk.setFechaHasta(CoreUtils.FECHA_MAXIMA);
 
             // Construimos la nueva versión activa con los datos corregidos del Front
             AsAsistencia nuevaVersionActiva = AsAsistencia.builder()
@@ -109,7 +108,7 @@ public class ControlAsistenciasService implements ControlAsistenciaServiceImpl {
                 datos.getId().setIdAsasi(nuevoId);
             }
             
-            datos.getId().setFechaHasta(FECHA_ETERNA);
+            datos.getId().setFechaHasta(CoreUtils.FECHA_MAXIMA);
             datos.setUsuCreacion(usuario);
             datos.setFechaCreacion(ahora);
             
@@ -125,7 +124,7 @@ public class ControlAsistenciasService implements ControlAsistenciaServiceImpl {
     @Transactional
     public void eliminarAsistencias(AsAsistenciaPK idOriginal, String usuario) {
         // Localizar la versión activa actual
-        AsAsistencia registroVigente = asistenciaRepo.findActivaEspecifica(idOriginal.getIdAsasi().intValue(), idOriginal.getIdSicom(), FECHA_ETERNA)
+        AsAsistencia registroVigente = asistenciaRepo.findActivaEspecifica(idOriginal.getIdAsasi().intValue(), idOriginal.getIdSicom(), CoreUtils.FECHA_MAXIMA)
                 .orElseThrow(() -> new RuntimeException("El registro seleccionado ya se encuentra inactivo."));
 
         // Tu método genérico se encarga de eliminar la fila eterna y persistirla cerrada con 'fecha_hasta = ahora'

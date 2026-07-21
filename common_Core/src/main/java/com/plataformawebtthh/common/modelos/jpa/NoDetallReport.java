@@ -6,7 +6,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -113,7 +113,7 @@ public class NoDetallReport implements Serializable, Versionable<NoDetallReportP
         
         if (id != null) {
             if (id.getFechaHasta() == null) {
-                id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+                id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
             }
         }
     }

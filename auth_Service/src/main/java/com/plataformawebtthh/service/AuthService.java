@@ -5,6 +5,7 @@ import com.plataformawebtthh.common.excepciones.ResourceNotFoundException;
 import com.plataformawebtthh.common.modelos.jpa.*;
 import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
 import com.plataformawebtthh.common.seguridad.JwtUtils;
+import com.plataformawebtthh.common.utils.CoreUtils;
 import com.plataformawebtthh.dto.*;
 import com.plataformawebtthh.repository.*;
 import lombok.RequiredArgsConstructor;
@@ -48,7 +49,7 @@ public class AuthService {
         SiUsuarioPK userPk = SiUsuarioPK.builder()
                 .idSiusu(idSiusu)
                 .idSicom(cpersonacompania.intValue()) // Contexto del request
-                .fechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA))
+                .fechaHasta(CoreUtils.FECHA_MAXIMA)
                 .build();
         
         String passwordFinal;
@@ -92,40 +93,105 @@ public class AuthService {
 
     @Transactional
     public ApiResponse<AuthResponse> saveOrUpdateUser(RegisterRequest request, Long cpersonacompania) {
-        log.info("[AUTH] - Iniciando proceso Upsert para usuario: {} en compañía: {}", 
-                 request.getUsuario(), cpersonacompania);
 
-        // 1. Buscar si ya existe una versión VIGENTE del usuario
-        Optional<SiUsuario> usuarioExistente = userRepository.findActiveByUsername(request.getUsuario());
+        log.info("[AUTH] - Iniciando proceso para usuario: {}", request.getUsuario());
 
-        // 2. Obtener Empleado y Perfil (Validaciones de negocio obligatorias)
-        GeContacto empleado = empleadoRepository.findActiveByIdentificacion(request.getIdentificacionEmpleado())
-                .orElseThrow(() -> new ResourceNotFoundException("Empleado", "ID", request.getIdentificacionEmpleado()));
+        // ==============================
+        // 1. VALIDACIONES
+        // ==============================
 
-        SiPerfil perfil = perfilRepository.findActiveByNombre(request.getRole())
-                .orElseThrow(() -> new ResourceNotFoundException("Perfil", "Nombre", request.getRole()));
+        Optional<SiUsuario> usuarioExistente =
+                userRepository.findActiveByUsername(request.getUsuario());
 
-        // 3. Lógica de Historial (SCD Tipo 2)
+        GeContacto empleadoActual =
+                empleadoRepository.findActiveByIdentificacion(request.getIdentificacionEmpleado())
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException("Empleado", "ID", request.getIdentificacionEmpleado()));
+
+        SiPerfil perfil =
+                perfilRepository.findActiveByNombre(request.getRole())
+                        .orElseThrow(() ->
+                                new ResourceNotFoundException("Perfil", "Nombre", request.getRole()));
+
+        // ==============================
+        // 2. USUARIO (SCD TIPO 2)
+        // ==============================
+
         if (usuarioExistente.isPresent()) {
-            log.info("[AUTH] - Usuario existente detectado. Caducando versión anterior...");
-            repositorioEntidades.caducarRegistro(userRepository, 
-            		usuarioExistente.get(), request.getUsuarioAplicativo());
+            log.info("[AUTH] - Caducando usuario anterior...");
+            repositorioEntidades.caducarRegistro(
+                    userRepository,
+                    usuarioExistente.get(),
+                    request.getUsuarioAplicativo()
+            );
         }
 
-        // 4. Construir la nueva entidad (Usando el método inteligente)
-        SiUsuario newUser = construirEntidadUsuario(request, usuarioExistente.orElse(null), empleado, 
-        		perfil, cpersonacompania);
+        SiUsuario newUser = construirEntidadUsuario(
+                request,
+                usuarioExistente.orElse(null),
+                empleadoActual,
+                perfil,
+                cpersonacompania
+        );
 
-        // 5. Persistir usando el servicio genérico
-        SiUsuario persistido = repositorioEntidades.registrarVersionVigente(
-        	    (JpaRepository<SiUsuario, SiUsuarioPK>) userRepository, 
-        	    newUser
-        	);
+        SiUsuario usuarioPersistido = repositorioEntidades.registrarVersionVigente(
+                (JpaRepository<SiUsuario, SiUsuarioPK>) userRepository,
+                newUser
+        );
 
-        log.info("[AUTH] - Operación completada exitosamente para ID: {}", persistido.getId().getIdSiusu());
-        
-        return ApiResponse.success(generateAuthResponse(persistido), 
-                usuarioExistente.isPresent() ? "Usuario actualizado correctamente" : "Usuario registrado exitosamente");
+        // ==============================
+        // 3. EMPLEADO (CONTROL DE FK + HISTÓRICO)
+        // ==============================
+
+        // Trabajar con una COPIA para evitar efectos en el EntityManager
+        GeContacto empleadoViejo = empleadoActual;
+        GeContactoPK pkViejo = empleadoViejo.getId();
+
+        if (pkViejo.getFechaHasta().equals(CoreUtils.FECHA_MAXIMA)) {
+
+            log.info("[AUTH] - Actualizando historial de empleado sin romper FK...");
+
+            // ✅ PASO 1: LIBERAR PK 2999 SIN ROMPER FK
+            Timestamp fechaTemporal = Timestamp.valueOf("2999-12-30 23:59:59");
+
+            GeContacto empleadoTemp = new GeContacto();
+            //copiarDatos(empleadoViejo, empleadoTemp);
+            empleadoTemp = empleadoViejo;
+
+            empleadoTemp.getId().setFechaHasta(fechaTemporal);
+            empleadoTemp.setUsuModificacion(request.getUsuarioAplicativo());
+            empleadoTemp.setFechaModificacion(new Timestamp(System.currentTimeMillis()));
+
+            empleadoRepository.save(empleadoTemp);
+
+            // ✅ PASO 2: CREAR NUEVA VERSIÓN VIGENTE
+            GeContacto empleadoNuevo = new GeContacto();
+            //copiarDatos(empleadoViejo, empleadoNuevo);
+            empleadoNuevo = empleadoViejo;
+
+            empleadoNuevo.setIdSiusu(usuarioPersistido.getId().getIdSiusu());
+            empleadoNuevo.setFechaDesde(new Timestamp(System.currentTimeMillis()));
+            empleadoNuevo.getId().setFechaHasta(CoreUtils.FECHA_MAXIMA);
+
+            GeContacto empleadoPersistido = repositorioEntidades.registrarVersionVigente(
+                    (JpaRepository<GeContacto, GeContactoPK>) empleadoRepository,
+                    empleadoNuevo
+            );
+
+            log.info("[AUTH] - Nueva versión de empleado creada correctamente ID_GECon: {}",
+                    empleadoPersistido.getId().getIdGecon());
+        }
+
+        // ==============================
+        // 4. RESPUESTA
+        // ==============================
+
+        return ApiResponse.success(
+                generateAuthResponse(usuarioPersistido),
+                usuarioExistente.isPresent()
+                        ? "Usuario actualizado correctamente"
+                        : "Usuario registrado exitosamente"
+        );
     }
 
     @Transactional
@@ -146,6 +212,9 @@ public class AuthService {
         Map<String, Object> claims = new HashMap<>();
         String role = user.getSiPerfil() != null ? user.getSiPerfil().getNombreSiper() : "EMPLEADO";
         
+        GeContacto empleadoUsuario = empleadoRepository.findActiveByIdUsuario(user.getId().getIdSiusu())
+        		.orElseThrow(() -> new ResourceNotFoundException("Empleado", "IDSiusu", user.getId().getIdSiusu()));
+        
         claims.put("role", role);
         claims.put("idSicom", user.getId().getIdSicom());
         claims.put("idSisuc", user.getSiSucursal() != null ? user.getSiSucursal().getId().getIdSisuc() : null);
@@ -158,7 +227,9 @@ public class AuthService {
             token, 
             user.getUsername(), 
             role, 
-            user.getRequiereCambioSiusu() == true
+            user.getRequiereCambioSiusu() == true,
+            user.getSiSucursal() != null ? user.getSiSucursal().getId().getIdSisuc().longValue() : null,
+            empleadoUsuario.getId().getIdGecon() != null ? empleadoUsuario.getId().getIdGecon().longValue() : null
         );
     }
 }

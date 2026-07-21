@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -77,6 +77,12 @@ public class GeContacto implements Serializable, Versionable<GeContactoPK> {
 
     @Column(name="foto_gecon", columnDefinition = "TEXT")
     private String fotoGecon;
+    
+    @Column(name="movil_gecon", length = 50)
+    private String movilGecon;
+
+    @Column(name="calle_gecon", length = 255)
+    private String calleGecon;
 
     // =========================================================================
     // DATOS LABORALES, ECONÓMICOS Y SALUD
@@ -90,15 +96,12 @@ public class GeContacto implements Serializable, Versionable<GeContactoPK> {
     @Column(name="alterno_gecon", length = 50)
     private String alternoGecon; // Código para Biométrico
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_ingre_gecon", nullable = false)
     private Date fechaIngreGecon;
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_nacim_gecon")
     private Date fechaNacimGecon;
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_salid_gecon")
     private Date fechaSalidGecon;
 
@@ -356,7 +359,7 @@ public class GeContacto implements Serializable, Versionable<GeContactoPK> {
         if (fechaSisteGecon == null) fechaSisteGecon = ahora;
         
         if (id != null && id.getFechaHasta() == null) {
-            id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

@@ -39,8 +39,19 @@ public class GlobalExceptionHandler {
     // 3. Errores de Lógica de Negocio (Conflictos)
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex) {
-        TTHHLogger.info(GlobalExceptionHandler.class, "Conflicto de negocio: " + ex.getMessage());
-        return buildResponse(ex.getMessage(), HttpStatus.CONFLICT);
+
+        TTHHLogger.info(
+                GlobalExceptionHandler.class,
+                "Conflicto de negocio: " + ex.getMessage());
+
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(
+                        ErrorResponse.builder()
+                                .codigo(HttpStatus.CONFLICT.value())
+                                .mensaje(ex.getMessage())
+                                .timestamp(System.currentTimeMillis())
+                                .build());
     }
 
     // 4. NUEVO: Credenciales Incorrectas (401)

@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -38,11 +38,9 @@ public class AsCabHoraRota implements Serializable, Versionable<AsCabHoraRotaPK>
     @Column(name="observacion_aschr", length = 250)
     private String observacionAschr;
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_inici_aschr", nullable = false)
     private Date fechaIniciAschr;
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_final_aschr", nullable = false)
     private Date fechaFinalAschr;
 
@@ -129,7 +127,7 @@ public class AsCabHoraRota implements Serializable, Versionable<AsCabHoraRotaPK>
         if (this.esPlantillaAschr == null) this.esPlantillaAschr = false;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

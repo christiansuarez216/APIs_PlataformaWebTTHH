@@ -6,8 +6,9 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -31,6 +32,12 @@ public class AsDetHoraPerf implements Serializable, Versionable<AsDetHoraPerfPK>
 
 	@Column(name="id_sisuc")
     private Integer idSisuc;
+	
+	@Column(name = "id_ascph", nullable = false)
+	private Integer idAscph;
+	
+	@Column(name = "id_astho", nullable = false)
+	private Integer idAstho;
 
     // --- CONFIGURACIÓN DE RANGOS ---
     @Column(name="hora_inicia_asdhp", nullable = false)
@@ -69,6 +76,7 @@ public class AsDetHoraPerf implements Serializable, Versionable<AsDetHoraPerfPK>
 		@JoinColumn(name="id_sicom", referencedColumnName="id_sicom", insertable=false, updatable=false),
 		@JoinColumn(name="fecha_hasta", referencedColumnName="fecha_hasta", insertable=false, updatable=false)
 	})
+	@JsonIgnore
 	private AsCabPerfHora asCabPerfHora;
 
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -108,7 +116,7 @@ public class AsDetHoraPerf implements Serializable, Versionable<AsDetHoraPerfPK>
         if (this.prioridadAsdhp == null) this.prioridadAsdhp = 1;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

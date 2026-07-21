@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -122,7 +122,7 @@ public class NoCabeceReport implements Serializable, Versionable<NoCabeceReportP
         
         if (id != null) {
             if (id.getFechaHasta() == null) {
-                id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+                id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
             }
         }
     }

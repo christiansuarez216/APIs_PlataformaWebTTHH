@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -95,7 +95,7 @@ public class RhEstadoEmplea extends BaseCatalogoAuditoria implements Serializabl
         if (this.colorHexRheem == null) this.colorHexRheem = "#000000";
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

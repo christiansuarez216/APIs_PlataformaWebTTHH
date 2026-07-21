@@ -27,7 +27,7 @@ public interface EmpleadoRepository extends JpaRepository<GeContacto, GeContacto
      */
 	@Query("SELECT new com.plataformawebtthh.dto.Response.EmpleadoResponse(" +
 		       "e.id.idGecon, e.id.idSicom, e.identificacGecon, e.nombrComplGecon, " +
-		       "e.rhCargo.nombreRhcar, e.rhEstrucOrgani.nombreRheor, 'ACTIVO') " +
+		       "e.rhCargo.nombreRhcar, e.rhEstrucOrgani.nombreRheor, 'ACTIVO', e.fechaIngreGecon, e.fotoGecon) " +
 		       "FROM GeContacto e " +
 		       "WHERE e.id.idSicom = :idSicom " +
 		       "AND e.id.fechaHasta = CAST('2999-12-31 23:59:59' AS timestamp) " +
@@ -53,4 +53,14 @@ public interface EmpleadoRepository extends JpaRepository<GeContacto, GeContacto
            "AND e.id.fechaHasta = CAST('2999-12-31 23:59:59' AS timestamp)")
     boolean existsByIdentificacionVigente(@Param("identificacion") String identificacion, 
                                           @Param("idSicom") Integer idSicom);
+    
+    /**
+     * Busca el detalle de una identificación activa en la compañía.
+     */
+    @Query("SELECT e FROM GeContacto e " +
+           "WHERE e.identificacGecon = :identificacion " +
+           "AND e.id.idSicom = :idSicom " +
+           "AND e.id.fechaHasta = CAST('2999-12-31 23:59:59' AS timestamp)")
+    Optional<GeContacto> findByIdentificacionVigente(@Param("identificacion") String identificacion, 
+                                          			 @Param("idSicom") Integer idSicom);
 }

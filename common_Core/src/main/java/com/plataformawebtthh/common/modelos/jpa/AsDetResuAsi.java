@@ -7,7 +7,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -69,6 +69,15 @@ public class AsDetResuAsi implements Serializable, Versionable<AsDetResuAsiPK> {
 
     @Column(name="fecha_desde", nullable = false)
     private Timestamp fechaDesde;
+    
+    @Column(name = "procesado_asrai")
+    private Boolean procesadoAsrai;
+
+    @Column(name = "id_nocro_asrai")
+    private Long idNocroAsrai;
+    
+    @Column(name = "fecha_proceso_nomina")
+    private Timestamp fechaProcesoNomina;
 
     // =========================================================================
     // RELACIONES @ManyToOne (Carga Perezosa para Rendimiento)
@@ -128,7 +137,7 @@ public class AsDetResuAsi implements Serializable, Versionable<AsDetResuAsiPK> {
         // Sincronizar campos espejo de la PK
         if (id != null) {
             if (id.getFechaHasta() == null) {
-                id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+                id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
             }
         }
     }

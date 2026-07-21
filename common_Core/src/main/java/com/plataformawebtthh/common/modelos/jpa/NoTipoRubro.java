@@ -8,7 +8,7 @@ import java.util.List;
 
 import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -64,6 +64,13 @@ public class NoTipoRubro extends BaseCatalogoAuditoria implements Serializable, 
 
     @Column(name="fecha_desde", nullable = false)
     private Timestamp fechaDesde;
+    
+	@Column(name = "codigo_notru")
+	private String codigoNotru;
+	
+	@Column(name = "tipo_movimiento_notru")
+	private String tipoMovimientoNotru;
+
 
 	// =========================================================================
 	// RELACIONES (MAPEADAS CON LAZY LOADING)
@@ -126,7 +133,31 @@ public class NoTipoRubro extends BaseCatalogoAuditoria implements Serializable, 
         if (this.ordenVisualNotru == null) this.ordenVisualNotru = 1;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
+	
+	@Transient
+	public boolean esIngreso() {
+
+	    return "INGRESO".equals(codigoNotru);
+	}
+
+	@Transient
+	public boolean esEgreso() {
+
+	    return "EGRESO".equals(codigoNotru);
+	}
+
+	@Transient
+	public boolean esProvision() {
+
+	    return "PROVISION".equals(codigoNotru);
+	}
+
+	@Transient
+	public boolean esInformativo() {
+
+	    return "INFORMATIVO".equals(codigoNotru);
+	}
 }

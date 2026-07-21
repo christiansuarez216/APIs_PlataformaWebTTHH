@@ -17,4 +17,6 @@ public interface EmpleadoServiceImpl {
     
     // El método maestro para guardar/actualizar con historiado y roles
     ApiResponse<Integer> procesarEmpleado(EmpleadoRequest request, String usernameLogueado);
+    
+    ApiResponse<EmpleadoDetalleResponse> obtenerEmpleadosIdentificacion(String identificacion, Integer idSicom);
 }

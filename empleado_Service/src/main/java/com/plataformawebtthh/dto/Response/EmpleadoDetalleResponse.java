@@ -31,6 +31,9 @@ public class EmpleadoDetalleResponse {
     private BigDecimal sueldo;
     private Date fechaIngreso;
     private String codigoBiometrico; // alterno_gecon
+    private Integer idGegen;
+    private Integer idRhtem;
+    private Integer idRhtco;
 
     // --- SECCIÓN CENTRAL (DATOS PERSONALES/CONTACTO) ---
     private Integer idGeeci;
@@ -60,6 +63,13 @@ public class EmpleadoDetalleResponse {
     private String estadoEmpleadoLabel; // "Activo", "Pasante"
     private Integer idAscph;
     private String asistenciaPerfilHora;
+    private Integer idNotro;
+    private String tipoRolLabel;
+    private BigDecimal porcentajeDiscapacidad;
+    private String tipoEmpleadoLabel; // "Tiempo Completo", "Medio Tiempo"
+    private String tipoContratoLabel; // "Indefinido", "Temporal"
+    private String generoLabel;        // "Masculino", "Femenino"
+    
     
     // --- AUDITORÍA (Lo que se ve al pie de tu imagen) ---
     private String usuarioCreacion;

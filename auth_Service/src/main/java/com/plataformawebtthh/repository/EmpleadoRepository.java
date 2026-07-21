@@ -28,4 +28,8 @@ public interface EmpleadoRepository extends JpaRepository<GeContacto, GeContacto
     @Query("SELECT COUNT(e) > 0 FROM GeContacto e WHERE e.identificacGecon = :identificacion " +
            "AND e.id.fechaHasta = CAST('2999-12-31 23:59:59' AS timestamp)")
     boolean existsActiveByIdentificacion(@Param("identificacion") String identificacion);
+    
+    @Query("SELECT e FROM GeContacto e WHERE e.idSiusu = :idSiusu " +
+            "AND e.id.fechaHasta = CAST('2999-12-31 23:59:59' AS timestamp)")
+    Optional<GeContacto> findActiveByIdUsuario(@Param("idSiusu") Integer idSiusu);
 }

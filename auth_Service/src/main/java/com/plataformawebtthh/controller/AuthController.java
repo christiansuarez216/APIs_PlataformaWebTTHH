@@ -20,7 +20,7 @@ public class AuthController {
 
     @PostMapping("/register")
     // Permitimos que ADMIN y personal de TTHH registren nuevos usuarios
-    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMPLEADO_TTHH')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'JEFE_TTHH', 'EMP_TTHH')")
     public ResponseEntity<ApiResponse<AuthResponse>> register(
     		@RequestHeader("X-Company-Id") Long cpersonacompania,
     		@RequestBody RegisterRequest request) {

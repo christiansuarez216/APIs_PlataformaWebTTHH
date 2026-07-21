@@ -7,7 +7,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import lombok.*;
 
@@ -29,10 +29,17 @@ public class RhDetallAusent implements Serializable, Versionable<RhDetallAusentP
     @EmbeddedId
     private RhDetallAusentPK id;
     
-    @Column(name="id_sisuc") private Integer idSisuc;
-    @Column(name="id_rhaus") private Long idRhaus; // Cabecera del Ausentismo
-    @Column(name="id_norub") private Integer idNorub; // Rubro (Faltas, Vacaciones, etc.)
-    @Column(name="id_nocrp") private Long idNocrp;   // FK al Rol de Pago (opcional)
+    @Column(name="id_sisuc") 
+    private Integer idSisuc;
+    
+    @Column(name="id_rhaus") 
+    private Long idRhaus; // Cabecera del Ausentismo
+    
+    @Column(name="id_norub") 
+    private Integer idNorub; // Rubro (Faltas, Vacaciones, etc.)
+    
+    @Column(name="id_nocrp") 
+    private Long idNocrp;   // FK al Rol de Pago (opcional)
 
     @Column(name="cantidad_rhdau", precision = 13, scale = 2)
     private BigDecimal cantidadRhdau;
@@ -114,7 +121,7 @@ public class RhDetallAusent implements Serializable, Versionable<RhDetallAusentP
         
         if (id != null) {
             if (id.getFechaHasta() == null) {
-                id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+                id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
             }
         }
     }

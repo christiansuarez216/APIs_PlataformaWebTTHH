@@ -7,14 +7,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Slf4j
 public class RepositoriosEntidades {
-    public static final String FECHA_ETERNA = "2999-12-31 23:59:59";
+	@PersistenceContext
+    private EntityManager entityManager;
 
     @Transactional
     public <T extends Versionable<PK>, PK extends Serializable> void caducarRegistro(
@@ -44,9 +48,29 @@ public class RepositoriosEntidades {
             JpaRepository<T, ?> repository, 
             T nuevaEntidad) {
         
-        nuevaEntidad.setFechaHasta(Timestamp.valueOf(FECHA_ETERNA));
+        nuevaEntidad.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         nuevaEntidad.setFechaDesde(new Timestamp(System.currentTimeMillis()));
         
         return repository.save(nuevaEntidad);
+    }
+    
+    @Transactional
+    public <T> void caducarMasivo(Class<T> entidadClass, String idCampo, Object idValor, String usuario) {
+        Timestamp ahora = new Timestamp(System.currentTimeMillis());
+        
+        // Usamos UPDATE masivo directo a BD para evitar el ciclo de vida de entidades de Hibernate
+        String jpql = "UPDATE " + entidadClass.getSimpleName() + " e " +
+                      "SET e.id.fechaHasta = :ahora, " +
+                      "    e.usuModificacion = :usuario, " +
+                      "    e.fechaModificacion = :ahora " +
+                      "WHERE e." + idCampo + " = :idValor " +
+                      "AND e.id.fechaHasta = :fechaEterna";
+
+        entityManager.createQuery(jpql)
+                .setParameter("ahora", ahora)
+                .setParameter("usuario", usuario)
+                .setParameter("idValor", idValor)
+                .setParameter("fechaEterna", CoreUtils.FECHA_MAXIMA)
+                .executeUpdate();
     }
 }

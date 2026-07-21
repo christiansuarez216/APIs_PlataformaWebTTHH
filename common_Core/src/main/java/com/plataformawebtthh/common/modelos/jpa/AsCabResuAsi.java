@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -35,11 +35,9 @@ public class AsCabResuAsi implements Serializable, Versionable<AsCabResuAsiPK> {
     @Column(name="id_notro") private Integer idNotro; // Rol: Mensual, Quincenal
     @Column(name="id_aseas") private Integer idAseas; // Estado: Borrador, Cerrado
     
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_inici_ascra", nullable = false)
     private Date fechaIniciAscra;
 
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_final_ascra", nullable = false)
     private Date fechaFinalAscra;
 
@@ -144,7 +142,7 @@ public class AsCabResuAsi implements Serializable, Versionable<AsCabResuAsiPK> {
         if (esCalculoFinalAscra == null) esCalculoFinalAscra = false;
         
         if (id != null && id.getFechaHasta() == null) {
-            id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

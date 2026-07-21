@@ -42,6 +42,17 @@ public class EmpleadoController {
             @RequestParam Integer idSicom) {
         return ResponseEntity.ok(empleadoService.obtenerDetalleEmpleado(idGecon, idSicom));
     }
+    
+    /**
+     * GET: Detalle completo por identificacion.
+     * URL: /api/v1/empleados/detalleIdentificacion?identificacion=1&idSicom=1
+     */
+    @GetMapping("/detalleIdentificacion")
+    public ResponseEntity<ApiResponse<EmpleadoDetalleResponse>> obtenerDetalleIdentificacion(
+            @RequestParam String identificacion, 
+            @RequestParam Integer idSicom) {
+        return ResponseEntity.ok(empleadoService.obtenerEmpleadosIdentificacion(identificacion, idSicom));
+    }
 
     /**
      * POST: Procesa el guardado o actualización (SCD Tipo 2).

@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.sql.Timestamp;
 import java.time.LocalDate;
@@ -39,7 +39,6 @@ public class AsAsistencia implements Serializable, Versionable<AsAsistenciaPK> {
     @Column(name="id_astas") private Integer idAstas;
     @Column(name="id_ascph") private Integer idAscph;
     
-    @Temporal(TemporalType.DATE)
     @Column(name="fecha_asasi", nullable = false)
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
     private LocalDate fechaAsasi;
@@ -139,7 +138,7 @@ public class AsAsistencia implements Serializable, Versionable<AsAsistenciaPK> {
         if (esProcesadaAsasi == null) esProcesadaAsasi = false;
         
         if (id != null && id.getFechaHasta() == null) {
-            id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

@@ -38,6 +38,15 @@ public class GatewayServiceApplication {
                 .route("asistencia-service-route", r -> r.path("/api/v1/asistencias/**")
                         .uri("lb://ASISTENCIA-SERVICE"))
                 
+                .route("archivos-service-route", r -> r.path("/api/v1/archivos/**")
+                        .uri("lb://ARCHIVOS-SERVICE"))
+                
+                .route("prestamos-service-route", r -> r.path("/api/v1/prestamos/**")
+                        .uri("lb://PRESTAMOS-SERVICE"))
+                
+                .route("nomina-service-route", r -> r.path("/api/v1/nomina/**")
+                        .uri("lb://NOMINA-SERVICE"))
+                
                 .build();
     }
     
@@ -46,7 +55,7 @@ public class GatewayServiceApplication {
         CorsConfiguration corsConfig = new CorsConfiguration();
         
         //corsConfig.setAllowedOrigins(Arrays.asList("https://plataformawebtthh.dev.localhost:7239")); 
-        corsConfig.setAllowedOrigins(Arrays.asList("https://localhost:5001")); 
+        corsConfig.setAllowedOrigins(Arrays.asList("https://localhost:5000","http://localhost:5000","https://localhost:5001")); 
         corsConfig.setMaxAge(3600L);
         
         // 2. Permitir todos los metodos necesarios

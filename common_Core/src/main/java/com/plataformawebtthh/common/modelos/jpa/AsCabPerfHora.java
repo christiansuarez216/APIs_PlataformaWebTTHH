@@ -6,8 +6,9 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 import lombok.*;
@@ -24,7 +25,7 @@ import lombok.*;
 @NoArgsConstructor 
 @AllArgsConstructor 
 @Builder
-public class AsCabPerfHora implements Serializable, Versionable<AsCabPerfHoraPK> {
+public class AsCabPerfHora extends BaseCatalogoAuditoria implements Serializable, Versionable<AsCabPerfHoraPK> {
     private static final long serialVersionUID = 1L;
 
     @EmbeddedId
@@ -159,7 +160,7 @@ public class AsCabPerfHora implements Serializable, Versionable<AsCabPerfHoraPK>
         if (this.minutosMinimoExtraAscph == null) this.minutosMinimoExtraAscph = 31;
 
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }

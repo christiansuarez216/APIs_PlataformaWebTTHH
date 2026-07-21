@@ -6,9 +6,10 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.plataformawebtthh.common.dto.BaseCatalogoAuditoria;
 import com.plataformawebtthh.common.interfaces.Versionable;
-import com.plataformawebtthh.common.repositorios.RepositoriosEntidades;
+import com.plataformawebtthh.common.utils.CoreUtils;
 
 import java.util.ArrayList;
 
@@ -73,6 +74,7 @@ public class SiSucursal extends BaseCatalogoAuditoria implements Serializable, V
     private Timestamp fechaDesde;
 
     // --- RELACIÓN CON COMPAÑÍA (TENANT) ---
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumns({
         @JoinColumn(name="id_sicom", referencedColumnName="id_sicom", insertable=false, updatable=false),
@@ -262,7 +264,7 @@ public class SiSucursal extends BaseCatalogoAuditoria implements Serializable, V
         if (this.esMatrizSisuc == null) this.esMatrizSisuc = false;
         if (this.activoSisuc == null) this.activoSisuc = true;
         if (this.id != null && this.id.getFechaHasta() == null) {
-            this.id.setFechaHasta(Timestamp.valueOf(RepositoriosEntidades.FECHA_ETERNA));
+            this.id.setFechaHasta(CoreUtils.FECHA_MAXIMA);
         }
     }
 }
