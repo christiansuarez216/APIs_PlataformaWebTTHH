@@ -1,0 +1,2028 @@
+{
+  "info": {
+    "_postman_id": "414862fb-ce81-4d6c-9bd2-874067004994",
+    "name": "TFM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52853114",
+    "_collection_link": "https://go.postman.co/collection/52853114-414862fb-ce81-4d6c-9bd2-874067004994?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"christians\",\r\n    \"password\": \"0999999999\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UsuarioProcesar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Company-Id",
+            "value": "1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"usuario\": \"jessicav\",\r\n    \"clave\": \"10111112\",\r\n    \"identificacionEmpleado\": \"09911222125\",\r\n    \"empleadoId\": 551, \r\n    \"role\": \"EMP_TTHH\",\r\n    \"usuarioAplicativo\": \"christians\",\r\n    \"email\": \"jessica.vasquez@tthh.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Olvidar Contraseña",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"christians\",\r\n    \"identificacion\": \"0999999999\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/usuarios/forgotPassword",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "usuarios",
+            "forgotPassword"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar Clave",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJyb2xlIjoiQURNSU4iLCJpZFNpY29tIjoxLCJpZFNpc3VjIjoxLCJtdXN0Q2hhbmdlUGFzc3dvcmQiOnRydWUsInN1YiI6ImNocmlzdGlhbnMiLCJpYXQiOjE3NzU3MDMwNDksImV4cCI6MTc3NTc4OTQ0OX0.Zq_1wlEdkW4EiWl96S8ZWvWFfEGy5xB3B4Mv9XYcYhXA-DdThA4sn1ZhU_ceonEgo5opbaI47s0ifpxALTJz3A",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"passwordActual\": \"0999999999\",\r\n    \"nuevoPassword\": \"10101010\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/usuarios/cambiarPassword?\"X-Company-Id\"=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "usuarios",
+            "cambiarPassword"
+          ],
+          "query": [
+            {
+              "key": "\"X-Company-Id\"",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalles Empleado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{supabase_service_role_api_key_0rsv}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/empleados/detalle?idGecon=2&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "empleados",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "2"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Catalogos consultas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_0f6v}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/consultas/catalogo/noRubro?idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "consultas",
+            "catalogo",
+            "noRubro"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Guardar Marcaciones",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJyb2xlIjoiQURNSU4iLCJpZFNpY29tIjoxLCJpZFNpc3VjIjoxLCJtdXN0Q2hhbmdlUGFzc3dvcmQiOmZhbHNlLCJzdWIiOiJjaHJpc3RpYW5zIiwiaWF0IjoxNzgwODM0OTU3LCJleHAiOjE3ODA5MjEzNTd9.y0ADjjEa3IYFs-8b2kjG2k3_JrdF9nk0Ifbh5F1G781j10KfoimSnLr2s9fqfInXSX0Xn3CmGR_jC21lJJ3nHQ",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": {\r\n    \"idAsasi\": 0,\r\n    \"idSicom\": 1\r\n  },\r\n  \"idSisuc\": 1,\r\n  \"idGecon\": 1,\r\n  \"idAstas\": 1,\r\n  \"idAscph\": 1,\r\n  \"fechaAsasi\": \"2026-06-07\",\r\n  \"horaAsasi\": \"08:00:00\",\r\n  \"latitudAsasi\": -2.1432,\r\n  \"longitudAsasi\": -79.9161,\r\n  \"idDispositivo\": \"WEB-BROWSER\",\r\n  \"ipMarcaAsasi\": \"192.168.1.50\",\r\n  \"esProcesadaAsasi\": false,\r\n  \"observacionAsasi\": \"Marcación inicial de prueba1\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/marcaciones/guardar?usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "marcaciones",
+            "guardar"
+          ],
+          "query": [
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Marcaciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_0sxg}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/marcaciones/consultarPanel?idSicom=1&fechaInicio=2026-05-01&fechaFin=2026-06-07",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "marcaciones",
+            "consultarPanel"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "fechaInicio",
+              "value": "2026-05-01"
+            },
+            {
+              "key": "fechaFin",
+              "value": "2026-06-07"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Marcaciones",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJyb2xlIjoiQURNSU4iLCJpZFNpY29tIjoxLCJpZFNpc3VjIjoxLCJtdXN0Q2hhbmdlUGFzc3dvcmQiOmZhbHNlLCJzdWIiOiJjaHJpc3RpYW5zIiwiaWF0IjoxNzgwMjU5NTg5LCJleHAiOjE3ODAzNDU5ODl9.p_ZoeVNlF1w2y7bOOdjSLibNN248iOeUVLR4arrKOSoGFRhF4BUT0yZTRn6qsJda_7GIDzMxPstomvXdKLytHw",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/marcaciones/eliminar?idAsasi=402&idSicom=1&usuario=",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "marcaciones",
+            "eliminar"
+          ],
+          "query": [
+            {
+              "key": "idAsasi",
+              "value": "402"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lista Perfil de horarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{json_web_token_0gvp}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/horarios/lista?idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "horarios",
+            "lista"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Guardar Horarios",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{supabase_service_role_api_key_0gvp}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"idAscph\": 19,\r\n    \"idSicom\": 1,\r\n    \"idSisuc\": 1,\r\n    \"nombreJornada\": \"Operativo Nocturno\",\r\n    \"generaHorasExtra\": true,\r\n    \"pagaNocturnidad\": true,\r\n    \"minutosMinimoExtra\": 15,\r\n    \"intervalos\": [\r\n        { \"idTipoHora\": 2, \"horaInicia\": \"22:00:00\", \"horaFinal\": \"06:00:00\", \"prioridad\": 1 }\r\n    ],\r\n    \"diasLaborales\": [\r\n        { \"idGedse\": 6, \"esLaboral\": true, \"aplicaRecargoNocturno\": true },\r\n        { \"idGedse\": 7, \"esLaboral\": true, \"aplicaRecargoNocturno\": true },\r\n        { \"idGedse\": 1, \"esLaboral\": true, \"aplicaRecargoNocturno\": true }\r\n    ]\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8084/api/v1/asistencias/horarios/guardar?usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8084",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "horarios",
+            "guardar"
+          ],
+          "query": [
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalles de Perfiles de horarios",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{json_web_token_0dm8}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/horarios/detalle?idAscph=17&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "horarios",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idAscph",
+              "value": "17"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Horarios Especificos",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_0e8l}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/horarios/eliminar?idAscph=22&idSicom=1&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "horarios",
+            "eliminar"
+          ],
+          "query": [
+            {
+              "key": "idAscph",
+              "value": "22"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Ausentismos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_0odg}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/listar?idSicom=1&idSisuc=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "listar"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "idSisuc",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Guardar Ausentismos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{json_web_token_01io}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"idRhaus\": 161,\r\n    \"idSicom\": 1,\r\n    \"idSisuc\": 1,\r\n    \"idGecon\": 507,\r\n    \"idRhmau\": 5,\r\n    \"fechaIniciRhaus\": \"2026-06-25\",\r\n    \"fechaFinalRhaus\": \"2026-06-28\",\r\n    \"horaIniciRhaus\": \"08:30\",\r\n    \"horaFinalRhaus\": \"12:30\",\r\n    \"observacionRhaus\": \"Actualización: Cambiada fecha final de 29 a 30.\",\r\n    \"estadoRhaus\": \"PEN\",\r\n    \"detalles\": [\r\n        {\r\n            \"idRhdau\": 551,\r\n            \"idNorub\": 1,\r\n            \"cantidadRhdau\": 19.00,\r\n            \"valorRhdau\": 0.00,\r\n            \"esPagadoRhdau\": true,\r\n            \"idNocrp\": 1\r\n        },\r\n        {\r\n            \"idRhdau\": 552,\r\n            \"idNorub\": 1,\r\n            \"cantidadRhdau\": 4.00,\r\n            \"valorRhdau\": 3.00,\r\n            \"esPagadoRhdau\": true,\r\n            \"idNocrp\": 1\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/guardar?usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "guardar"
+          ],
+          "query": [
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Ausentismos",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_00yr}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/eliminar?idRhaus=161&idSicom=1&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "eliminar"
+          ],
+          "query": [
+            {
+              "key": "idRhaus",
+              "value": "161"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar Detalle Ausentismos",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_00yr}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/eliminarDetalle?idDetalle=451&idSicom=1&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "eliminarDetalle"
+          ],
+          "query": [
+            {
+              "key": "idDetalle",
+              "value": "451"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consulta de Saldos Vacaciones Ausentismos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{supabase_service_role_api_key_05f6}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/saldo?idGecon=507&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "saldo"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "507"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cambiar Estado Ausentismos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{supabase_service_role_api_key_1853}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/asistencias/ausentismos/cambiarEstado?idRhaus=361&idSicom=1&nuevoEstado=APR&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "asistencias",
+            "ausentismos",
+            "cambiarEstado"
+          ],
+          "query": [
+            {
+              "key": "idRhaus",
+              "value": "361"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "nuevoEstado",
+              "value": "APR"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cargar Archivos PDF",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{json_web_token_0vab}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "uuid": "a0e56f54-6ccb-43f8-9762-23849f07f905",
+              "src": "/C:/Users/Christian/Downloads/Perfil_Horario_24.pdf"
+            },
+            {
+              "key": "idEntidad",
+              "type": "text",
+              "uuid": "15234441-2190-4c0f-a7bf-efc1fadd973c",
+              "value": "223"
+            },
+            {
+              "key": "tipoDocumento",
+              "type": "text",
+              "uuid": "0b6acc3c-8f35-45e3-88ef-530c39a82a22",
+              "value": "prueba"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/archivos/upload",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "archivos",
+            "upload"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consulta Detalles Empleados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{supabase_service_role_api_key_0s2x}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/empleados/detalleIdentificacion?identificacion=1725544335&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "empleados",
+            "detalleIdentificacion"
+          ],
+          "query": [
+            {
+              "key": "identificacion",
+              "value": "1725544335"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Prestamos Procesar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idSicom\": 1,\r\n  \"idSisuc\": 1,\r\n  \"idGecon\": 141,\r\n  \"idNorub\": 102,\r\n  \"fechaPrestamo\": \"2026-07-18\",\r\n  \"valorPrestamo\": 1000.00,\r\n  \"numeroCuotas\": 12,\r\n  \"observacion\": \"Creación del préstamo\",\r\n  \"username\": \"maiteg\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/procesar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "procesar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalle Prestamos",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/detalle?idPrestamo=351&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idPrestamo",
+              "value": "351"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Prestamos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/lista/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "lista",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar prestamos por empleados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/empleado?idGecon=511&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "empleado"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "511"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Aprobar / Rechazar Prestamos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idPrestamo\": 751,\r\n  \"idSicom\": 1,\r\n  \"username\": \"Admin\",\r\n  \"observacion\": \"Rechazado para pruebas\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/rechazar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "rechazar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar las cuotas por prestamo",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/cuotas?idPrestamo=301&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "cuotas"
+          ],
+          "query": [
+            {
+              "key": "idPrestamo",
+              "value": "301"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Pagar Cuota",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idNodpr\": 201,\r\n  \"idSicom\": 1,\r\n  \"idSisuc\": 1,\r\n  \"valorPago\": 83.33,\r\n  \"fechaPago\": \"2026-07-13\",\r\n  \"observacion\": \"Pago Cuota\",\r\n  \"username\": \"pabloz\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/cuota/pagar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "cuota",
+            "pagar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Cuotas Pagos",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/cuota/pagos?idCuota=201&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "cuota",
+            "pagos"
+          ],
+          "query": [
+            {
+              "key": "idCuota",
+              "value": "201"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Resumen del prestamo",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/resumen?idPrestamo=301&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "resumen"
+          ],
+          "query": [
+            {
+              "key": "idPrestamo",
+              "value": "301"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Liquidacion del prestamo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/prestamos/liquidacion/aplicar?idGecon=505&idSicom=1&idSisuc=1&valorLiquidacion=500&idLiquidacion=1&usuario=admin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "prestamos",
+            "liquidacion",
+            "aplicar"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "505"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "idSisuc",
+              "value": "1"
+            },
+            {
+              "key": "valorLiquidacion",
+              "value": "500"
+            },
+            {
+              "key": "idLiquidacion",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "admin"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consulta de Indicadores de Nomina",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/indicadores",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "indicadores"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Periodos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/contabilidad/periodos",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "contabilidad",
+            "periodos"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Comprobantes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ]
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Vacaciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/vacaciones/saldo?idGecon=507&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "vacaciones",
+            "saldo"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "507"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Provisiones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/provisiones?idGecon=1&anio=2026&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "provisiones"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "1"
+            },
+            {
+              "key": "anio",
+              "value": "2026"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Rentas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/renta?idGecon=1&anio=2026&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "renta"
+          ],
+          "query": [
+            {
+              "key": "idGecon",
+              "value": "1"
+            },
+            {
+              "key": "anio",
+              "value": "2026"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Procesar Rol de Nomina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/procesar?idNocro=66&idSicom=1&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "procesar"
+          ],
+          "query": [
+            {
+              "key": "idNocro",
+              "value": "66"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cerrar Nomina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/cerrar?idNocro=31&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "cerrar"
+          ],
+          "query": [
+            {
+              "key": "idNocro",
+              "value": "31"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Nomina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/crear?idSicom=1&idSisuc=1&anio=2026&mes=1&usuario=christians",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "crear"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            },
+            {
+              "key": "idSisuc",
+              "value": "1"
+            },
+            {
+              "key": "anio",
+              "value": "2026"
+            },
+            {
+              "key": "mes",
+              "value": "1"
+            },
+            {
+              "key": "usuario",
+              "value": "christians"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Nominas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/lista?idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "lista"
+          ],
+          "query": [
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Detalles nominas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/lista/detalle?idNocro=16&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "lista",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idNocro",
+              "value": "16"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Empleados Nomina",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/lista/empleados?idNocro=16&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "lista",
+            "empleados"
+          ],
+          "query": [
+            {
+              "key": "idNocro",
+              "value": "16"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar detalle empleado nomina",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/lista/empleado/detalle?idNodre=2201&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "lista",
+            "empleado",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idNodre",
+              "value": "2201"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar detalles de comprobantes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/nomina/comprobante/detalle?idCocom=5&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "nomina",
+            "comprobante",
+            "detalle"
+          ],
+          "query": [
+            {
+              "key": "idCocom",
+              "value": "5"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Listar Empleados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/empleados/lista/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "empleados",
+            "lista",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Detalle Identificacion Empleado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/v1/empleados/detalleIdentificacion?identificacion=0999999999&idSicom=1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "empleados",
+            "detalleIdentificacion"
+          ],
+          "query": [
+            {
+              "key": "identificacion",
+              "value": "0999999999"
+            },
+            {
+              "key": "idSicom",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Empleados Procesar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{bearer_token_1d8u}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"idGecon\": 421,\r\n  \"idSicom\": 1,\r\n  \"username\": \"christians\",\r\n\r\n  \"identificacion\": \"1725544337\",\r\n  \"nombre\": \"Javier1274\",\r\n  \"apellido\": \"Prueba1274\",\r\n\r\n  \"idRhcon\": 1,\r\n  \"condicionLabel\": \"NORMAL\",\r\n\r\n  \"idGefpg\": 1,\r\n  \"formaPagoLabel\": \"TRANSFERENCIA\",\r\n\r\n  \"sueldo\": 1800.00,\r\n\r\n  \"fechaIngreso\": \"2026-07-20T00:00:00\",\r\n\r\n  \"codigoBiometrico\": \"BIO001\",\r\n\r\n  \"idGeeci\": 1,\r\n  \"estadoCivilLabel\": \"SOLTERO\",\r\n\r\n  \"telefono\": \"042345678\",\r\n  \"movil\": \"0991234567\",\r\n\r\n  \"idGelge\": 1,\r\n  \"lugarGeograficoLabel\": \"GUAYAQUIL\",\r\n\r\n  \"sector\": \"ALBORADA\",\r\n  \"calle\": \"AV. GUILLERMO PAREJA\",\r\n\r\n  \"fechaNacimiento\": \"1990-05-10T00:00:00\",\r\n\r\n  \"foto\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...\",\r\n\r\n  \"idRhcar\": 1,\r\n  \"cargoLabel\": \"ANALISTA DESARROLLO\",\r\n\r\n  \"idRheor\": 1,\r\n  \"departamentoLabel\": \"TECNOLOGIA\",\r\n\r\n  \"idSisuc\": 1,\r\n  \"sucursalLabel\": \"MATRIZ\",\r\n\r\n  \"idRhseg\": 1,\r\n  \"seguroSocialLabel\": \"IESS\",\r\n\r\n  \"idRhtit\": 1,\r\n  \"tituloLabel\": \"INGENIERO\",\r\n\r\n  \"correo\": \"christian.suarez@empresa.com\",\r\n\r\n  \"idRheem\": 1,\r\n  \"estadoEmpleadoLabel\": \"ACTIVO\",\r\n\r\n  \"idGegen\": 1,\r\n  \"generoLabel\": \"MASCULINO\",\r\n\r\n  \"idRhtem\": 1,\r\n  \"tipoEmpleadoLabel\": \"EMPLEADO\",\r\n\r\n  \"idRhtco\": 1,\r\n  \"tipoContratoLabel\": \"INDEFINIDO\",\r\n\r\n  \"idNotro\": 1,\r\n\r\n  \"idAscph\": 17,\r\n\r\n  \"porcentajeDiscapacidad\": 0.00,\r\n\r\n  \"fechaSalida\": null,\r\n\r\n  \"usuarioCreacion\": \"christians\",\r\n  \"fechaCreacion\": \"2026-07-20T00:00:00\",\r\n  \"usuarioModificacion\": null,\r\n  \"fechaModificacion\": null\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/v1/empleados/procesar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "v1",
+            "empleados",
+            "procesar"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "bearer_token_0e8l",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0dm8",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_00yr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_01io",
+      "secret": true
+    },
+    {
+      "key": "token",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_1d8u",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0zh3",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0sxg",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0gvp",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0rsv",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0dtt",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0f6v",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_12zc",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0gvp",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0dm8",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0odg",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_1853",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_05f6",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0q82",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0vab",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0ar0",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_0s2x",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_00ff",
+      "secret": true
+    }
+  ]
+}
